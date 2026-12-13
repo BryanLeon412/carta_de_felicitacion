@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <meta name="theme-color" content="#251522">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+
+    <title>Feliz cumpleaños</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            padding-top: max(20px, env(safe-area-inset-top));
+            padding-bottom: max(20px, env(safe-area-inset-bottom));
+            background: linear-gradient(135deg, #251522, #684052);
+            font-family: Georgia, serif;
+        }
+        
+        .container {
+            text-align: center;
+            width: 100%;
+            max-width: 550px;
+        }
+        
+        h1 {
+            color: #f5c7d8;
+            font-size: clamp(27px, 6vw, 38px);
+            margin-bottom: 15px;
+        }
+        
+        .intro {
+            color: white;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        button {
+            background: #d58da9;
+            color: white;
+            border: none;
+            padding: 16px 35px;
+            border-radius: 30px;
+            font-size: 17px;
+            cursor: pointer;
+            transition: .3s;
+            min-height: 50px;
+            touch-action: manipulation;
+            font-family: inherit;
+        }
+        
+        button:hover {
+            background: #edabc4;
+            transform: scale(1.05);
+        }
+        
+        button:focus-visible {
+            outline: 3px solid white;
+            outline-offset: 4px;
+        }
+        
+        .carta {
+            display: none;
+            background: #fff8f3;
+            color: #684052;
+            padding: clamp(22px, 6vw, 35px);
+            border-radius: 15px;
+            box-shadow: 0 10px 40px #0005;
+            text-align: left;
+            width: 100%;
+        }
+        
+        .carta.abierta {
+            display: block;
+            animation: aparecer 1s ease;
+        }
+        
+        .carta h2 {
+            text-align: center;
+            color: #b45e81;
+            margin-bottom: 30px;
+            font-size: clamp(22px, 5vw, 29px);
+        }
+        
+        .carta p {
+            color: #684052;
+            font-size: clamp(15px, 4vw, 17px);
+            line-height: 1.9;
+            margin-bottom: 18px;
+            overflow-wrap: break-word;
+        }
+        
+        .firma {
+            text-align: right;
+            margin-top: 30px;
+            color: #b45e81;
+            font-style: italic;
+        }
+        
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body {
+                padding: 15px;
+            }
+            .carta {
+                border-radius: 12px;
+            }
+            .carta p {
+                line-height: 1.75;
+            }
+            button {
+                width: auto;
+                min-width: 180px;
+            }
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <section id="inicio">
+
+            <h1>FELICIDADES</h1>
+
+            <p class="intro">
+                UNA CARTA ESPECIAL PARA TI 🎉
+            </p>
+
+            <button onclick="abrirCarta()">
+                Abrir carta 💌
+            </button>
+
+        </section>
+
+        <article class="carta" id="carta">
+
+            <h2>¡Feliz cumpleaños! ✨</h2>
+
+            <p>
+                Espero que hoy tengas un día muy bonito, que disfrutes mucho y que estés rodeada de personas que te hagan feliz.
+            </p>
+
+            <p>
+                Quería aprovechar esta ocasión para desearte lo mejor. Aunque quizá no sea bueno hablando con la gente, quería decirte que me pareces una persona agradable y alguien muy admirable.
+            </p>
+
+            <p>
+                Espero que este nuevo año de vida venga acompañado de experiencias bonitas, nuevas oportunidades, muchas sonrisas y momentos que se conviertan en buenos recuerdos.
+            </p>
+
+            <p>
+                También quería decirte que cantas muy bonito.
+            </p>
+
+            <p>
+                ¡Que tengas un excelente cumpleaños! 🎂
+            </p>
+
+            <div class="firma">
+                Con aprecio.
+            </div>
+
+        </article>
+
+    </main>
+
+    <script>
+        function abrirCarta() {
+
+            document.getElementById("inicio").style.display = "none";
+
+            document.getElementById("carta").classList.add("abierta");
+
+        }
+    </script>
+
+</body>
+
+</html>
